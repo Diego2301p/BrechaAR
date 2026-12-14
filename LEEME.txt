@@ -1,0 +1,50 @@
+BRECHA AR    /    INVASIÓN ALIEN    /    2.1.2
+Diego Ahumada    ·    INACAP    ·    TILE12    ·    Unidad 3
+
+JUGAR EN ANDROID
+
+La aplicación instalable está en APK/BrechaAR.apk. La versión de la app es
+2.1.2 (23). La indicación 2.1.1 del escaneo identifica el anclaje conservado.
+Usa los dos pósteres de Imprimir. La biblioteca está calibrada al ancho real
+del dibujo de las hojas existentes, 274 mm.
+
+1. Usa papel mate. Coloca Alerta de invasión al frente y EN-03 en otra
+   pared, a la altura del pecho y con al menos 1,5 m de separación.
+2. Abre Brecha AR en horizontal. Permite la cámara y pulsa EMPEZAR.
+   Apunta a Alerta de invasión desde 50 a 80 cm. Muestra los cuatro
+   bordes y el entorno. Si aparece el aviso, desplaza el teléfono de
+   lado 5 a 10 cm. Al abrirse el portal, toma distancia con espacio libre.
+3. Centra la mira y pulsa DISPARAR. Mantén el dibujo de EN-03 centrado
+   un segundo para recargar. La espera entre recargas es de cuatro segundos.
+   Las pausas entre oleadas permiten llenar el cargador ampliado.
+4. Elimina las tres oleadas y las crías. Destruye el reactor para ganar.
+   REINICIAR vuelve a la portada. El récord se conserva en el dispositivo.
+
+PROYECTO
+
+Abre la carpeta con Assets, Packages y ProjectSettings en Unity 6000.0.74f1
+con Android Build Support, SDK, NDK y OpenJDK. La escena ya está preparada
+en Assets/Generado/Brecha.unity. Conserva los recursos de Generado y sus
+.meta. Para compilar en Windows con Unity cerrado usa CREAR_APK.bat.
+También puedes usar Brecha > 4 Crear APK Android dentro del editor y
+conservar las medidas de la biblioteca. La opción Victus es de diagnóstico.
+
+El diagnóstico sigue disponible al apoyar dos dedos en la portada y elegir
+PROBAR ANCLAJE. VER MARCAS y VER PORTAL permiten contrastar el centro del
+dibujo con la posición del portal. Para la partida habitual pulsa EMPEZAR.
+
+ENSAYO DE ESCRITORIO
+
+En Play pulsa EMPEZAR. P abre el portal de ensayo, Q centra la vista en
+el portal, E apunta a la estación, las flechas mueven la mira y la barra
+espaciadora dispara. Solo el editor utiliza este ensayo.
+
+Con Unity cerrado se pueden ejecutar pruebas automáticas desde la raíz del
+proyecto en PowerShell. La prueba abre la escena, comprueba el montaje,
+entra en Play y sale del editor al finalizar. Se ejecuta sin el parámetro -quit.
+
+& 'C:\Program Files\Unity\Hub\Editor\6000.0.74f1\Editor\Unity.exe' -batchmode -projectPath "$PWD" -buildTarget Android -executeMethod PruebaBrecha.Ejecutar -grabarEnsayo -logFile "$PWD\Ensayo.log"
+
+Las capturas y videos quedan en Logs/Ensayo. El parámetro -grabarEnsayo
+es opcional. Las simulaciones usan una clave de récord aislada.
+El índice de evidencias, los tiempos de la partida y los resultados de las pruebas están en Evidencias/PRUEBAS.txt.

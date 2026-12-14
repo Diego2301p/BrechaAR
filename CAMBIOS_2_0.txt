@@ -1,0 +1,59 @@
+﻿BRECHA AR 2.0    /    ANCLAJE DEL PORTAL    /    C1
+
+Qué cambió
+
+En la versión 1.9.1, después de abrir el portal, PortalPlacer se daba de
+baja de los cuadros de cámara y se desactivaba durante la partida normal.
+Guardaba una coordenada fija de Unity. No verificaba si el punto seguía
+coincidiendo con el dibujo a medida que cambiaba el mapa de la sala.
+
+En 2.0 se mantiene la colocación inicial y la separación de 2,5 cm.
+El objeto se crea una vez. Un ARAnchorManager solicita el ancla de sesión
+para ese punto. Al cambiar el mapa se calcula la posición a partir de la
+referencia local dentro del ancla. No se suman desplazamientos del móvil.
+
+Mientras el cartel aparece en el campo de la cámara se compara el patrón
+de PosterPortal con el plano de luminancia del sensor, antes de dibujar
+el juego. RegistroPlano estima la perspectiva y el centro del dibujo.
+El ancho impreso y la calibración de la cámara permiten estimar su distancia.
+La búsqueda también puede recuperar el cartel si la predicción de ARCore
+se alejó del papel. Las correcciones grandes y discontinuas requieren
+confirmación en otra imagen. La app procesa los datos en el teléfono.
+El detector no guarda ni transmite imágenes.
+
+Si se pierde la imagen se usa el ancla. Si el ancla o la sesión dejan de
+dar una posición válida se conserva la última referencia disponible.
+Si el móvil no ofrece acceso a los cuadros de la cámara se limitan los
+ajustes a observaciones estables y cercanas de PosterPortal en AR Foundation.
+La falta de posición fiable puede causar deriva mientras no se ve el papel.
+Un ancla de sesión termina al salir de la escena.
+
+La salida de enemigos y el núcleo continúan dentro del portal. Se mantienen
+los scripts de enemigos, oleadas, arma, vida, recarga, puntuación y reinicio.
+La prueba opcional con dos dedos se explica en la guía.
+
+Comprobaciones antes de entregar
+
+• 284 controles de seguimiento y cámara en C# fuera de Unity, con objetos
+  de prueba para la sesión, la cámara y el ancla. Se probaron pérdida de
+  referencia, giro, corrección del mapa, regreso al dibujo, cuadros repetidos,
+  cambio de orientación del sensor y fin de partida.
+• En 500 vistas sintéticas del póster, con distancia, iluminación y ángulos
+  variables, el lector lo reconoció en 497. Rechazó las 250 vistas de la
+  estación y las 250 de ruido. Son datos de prueba, no una tasa en Android.
+• En 7 fotogramas del video 1000057880.mp4, entre 24,74 y 25,32 segundos,
+  el detector localizó el dibujo en las 7 imágenes. Al simular un ancla
+  desviada y una cámara con parámetros de prueba, el centro de referencia
+  se corrigió en el segundo cuadro. En los seis cuadros desde ese punto
+  quedó a menos de 1 píxel del centro detectado a 384 × 172. Esa comparación
+  mide el retraso del ajuste respecto del detector. El video ya incluye el
+  juego dibujado y no contiene los datos originales de posición de ARCore.
+• 100 controles de la partida simulada y 19 de referencias del montaje.
+• La opción 6 del menú Brecha permite repetir una comprobación en Unity
+  de plantilla, recuperación, orientación y creación única.
+
+Validación pendiente
+
+Compilar el APK en Unity 6000.0.74f1 y hacer el recorrido de la guía en el
+Xiaomi 14T. La prueba real requiere ver la marca sobre el papel al retroceder,
+sacarla del encuadre, recargar y volver al mismo punto sin un segundo portal.

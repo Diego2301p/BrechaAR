@@ -1,0 +1,56 @@
+BRECHA AR    /    INVASIÓN ALIEN    /    2.1.2
+Diego Ahumada    ·    INACAP    ·    TILE12    ·    Unidad 3
+
+GUÍA DE EVIDENCIAS
+
+EV1_GDD.pdf          Diseño, recursos, reglas y desafíos.
+EV2_Biblioteca.png   Biblioteca de imágenes y medidas de ambos pósteres.
+EV3_Portal.png       Prefab del portal, núcleo y salida de enemigos.
+EV4_Enemigos.png     Cuatro tipos de enemigo y la cría del acorazado.
+EV5_Canvas.png       Interfaz, reactor y paneles de victoria y derrota.
+EV6_Recarga.mp4      Recarga en EN-03 y retorno al portal.
+EV7_Partida.mp4      Partida completa en Android, con sonido y reinicio.
+EV8_Desafios.mp4     Cinco desafíos de jugabilidad en la misma partida.
+
+EV2 a EV4 muestran recursos del proyecto en Unity. EV5 reúne capturas en
+modo Play. EV6, EV7 y EV8 proceden de una grabación de pantalla en Android.
+
+PARTIDA EN ANDROID    /    EV7
+
+00:00   Portada e instrucciones. Escaneo de Alerta de invasión.
+00:06   Apertura del portal. La cámara se aleja y comienza la primera oleada.
+00:21   Primera visita a EN-03. El cargador pasa de 2 a 14 cargas.
+00:26   Regreso al portal y comienzo de la segunda oleada.
+00:31   Vuelo de la medusa y bonificación de 20 puntos.
+00:43   Final de la segunda oleada. EN-03 repone las cargas de 3 a 19.
+00:49   Aparece el acorazado. Al eliminarlo, dos crías continúan el ataque.
+00:52   El jugador recibe daño. Destello rojo y pérdida de vida.
+00:59   Recarga durante la tercera oleada mientras avanzan los enemigos.
+01:12   Aparece el reactor. Queda una vida y se vuelve a cargar en EN-03.
+01:16   Regreso al reactor, llegada de refuerzos y descenso de su barra.
+01:22   Destrucción del reactor. Victoria y récord local de 435 puntos.
+01:25   Reinicio y regreso a la pantalla de instrucciones.
+
+EV7 conserva la secuencia continua desde la portada hasta el reinicio.
+EV6 amplía la explicación de la recarga entre las oleadas dos y tres.
+EV8 agrupa los momentos de los desafíos y mantiene la portada en pantalla
+unos segundos más para facilitar la lectura.
+
+DESAFÍOS    /    EV8
+
+Pantalla de inicio       1 estrella     Instrucciones y objetivo.
+Puntos flotantes         1 estrella     +10 al eliminar un explorador.
+Medusa en zigzag         2 estrellas    Avance con desplazamiento lateral.
+División del acorazado   2 estrellas    Dos crías tras eliminar al padre.
+Récord local             1 estrella     Puntaje máximo en el panel final.
+
+PRUEBAS COMPLEMENTARIAS    /    UNITY 6000.0.74f1
+
+El ensayo automatizado en modo Play completó 47 controles a lo largo de
+tres partidas, con una derrota, dos victorias y tres reinicios. Comprobó
+la cadencia, el agotamiento de las cargas, la interrupción de una recarga,
+el tiempo de espera, el daño, las oleadas, las crías y el reactor.
+
+La prueba del récord usó una clave aislada en el editor. Tras una victoria
+de 450 puntos, la siguiente partida terminó con 435 y el récord se mantuvo
+en 450. La partida de Android que aparece en EV7 utiliza su propio registro.
